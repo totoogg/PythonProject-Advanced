@@ -1,6 +1,6 @@
-from collections.abc import Iterable
+from collections.abc import Iterator
 
-class PrimeIterator(Iterable):
+class PrimeIterator(Iterator):
     def __init__(self, start: int=2, end: int | None=None) -> None:
         self.current = start
         self.end = end
