@@ -10,6 +10,6 @@ class PositiveNumber:
         return getattr(instance, self.attr_name)
 
     def __set__(self, instance, value: T) -> None:
-        if value < 0:
+        if value <= 0:
             raise ValueError(f"Positive number cannot be negative")
         setattr(instance, self.attr_name, value)
