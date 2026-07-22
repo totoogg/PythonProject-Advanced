@@ -39,7 +39,7 @@ class TestCurrencyRatesGetter:
     async def test_raises_on_not_dict_api_response(self
                                                    , getter: CurrencyRatesGetter,
                                                    mock_currency_api_invalid_response: ResponsesMockServer) -> None:
-        with pytest.raises(TypeError, match="Expected a dictionary"):
+        with pytest.raises(TypeError, match="Expected API to return dict"):
             await getter.get_currency_rates()
         mock_currency_api_invalid_response.assert_all_requests_matched()
 
